@@ -8,27 +8,19 @@ const router = express.Router();
 
 //c - for Creating
 
-router.post('/',(req,res)=>{
-res.send("Movie created successfully");
-})
+router.post('/',createMovie);
 
 //R - for Reading
 
-router.get('/',(req,res)=>{
-res.send("All movies data");
-})
+router.get('/',getAllMovies);
 
 //U - for updating
 
-router.put('/:id',(res,req)=>{
-res.send("Movie updated successfully");
-})
+router.put('/:id',updateMovie);
 
 //D - for deleting
 
-router.delete('/:id',(res,req)=>{
-res.send("Movie deleted successfully");
-})
+router.delete('/:id',deleteMovie);
 
 //exporting the router to use in server.js
 module.exports = router;
