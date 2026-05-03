@@ -1,5 +1,5 @@
 const express = require('express');
-
+const { createMovie, getAllMovies, updateMovie, deleteMovie } = require('../controllers/movies.controller.js');
 const router = express.Router();
 
 
