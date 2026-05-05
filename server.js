@@ -11,12 +11,21 @@ const connectDB = require('./lib/db');
 //connect DB
 connectDB();
 
+//Data understanding middleware - Body parser MUST COME FIRST
+app.use(express.json());//translter
+//Data understanding middleware
+app.use(express.urlencoded({ extended: true }));
+
+//middleware
+app.use('/movies', movieRoutes);//listener
+
+
+
+
 app.get('/',(req,res)=>{
     res.json({msg: "Hello World"});
 })
 
-//middleware
-app.use('/movies', movieRoutes);
 
 
 app.listen(5000,()=>{
